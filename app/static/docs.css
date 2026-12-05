@@ -1,0 +1,472 @@
+/* ==========================================
+   GALAXY STUDY — Página de documentación
+   (Swagger UI integrado en el sistema visual)
+   ========================================== */
+
+/* ---------- Hero de la documentación ---------- */
+
+.hero--docs {
+    min-height: auto;
+    padding: 80px 0 100px;
+}
+
+.hero--docs .hero__visual {
+    min-height: 400px;
+}
+
+.section--docs {
+    padding-top: 100px;
+}
+
+/* ---------- Contenedor de Swagger ---------- */
+
+.swagger-panel {
+    padding: clamp(16px, 3vw, 34px);
+}
+
+.swagger-ui {
+    color: var(--text-soft);
+}
+
+.swagger-ui,
+.swagger-ui .opblock-tag,
+.swagger-ui .opblock-summary-description,
+.swagger-ui .btn,
+.swagger-ui select,
+.swagger-ui input,
+.swagger-ui textarea,
+.swagger-ui table,
+.swagger-ui label,
+.swagger-ui .parameter__name,
+.swagger-ui .response-col_status,
+.swagger-ui .response-col_description,
+.swagger-ui .tab li,
+.swagger-ui .model-title,
+.swagger-ui .model,
+.swagger-ui .markdown p,
+.swagger-ui .renderedMarkdown p,
+.swagger-ui h4,
+.swagger-ui h5 {
+    font-family: var(--font) !important;
+}
+
+.swagger-ui .wrapper {
+    max-width: none;
+    padding: 0;
+}
+
+/* El hero ya presenta la API */
+.swagger-ui .information-container,
+.swagger-ui .scheme-container {
+    display: none;
+}
+
+.swagger-ui a {
+    color: var(--violet-light);
+}
+
+/* Filtro */
+.swagger-ui .filter-container .filter {
+    padding: 0;
+}
+
+.swagger-ui .filter-container .operation-filter-input {
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    border-radius: 12px !important;
+}
+
+/* ---------- Grupos ---------- */
+
+.swagger-ui .opblock-tag-section {
+    margin-bottom: 6px;
+}
+
+.swagger-ui .opblock-tag {
+    padding: 18px 6px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid var(--border);
+}
+
+.swagger-ui .opblock-tag:hover {
+    background: transparent;
+    color: var(--violet-light);
+}
+
+.swagger-ui .opblock-tag small {
+    color: var(--muted);
+}
+
+.swagger-ui svg.arrow,
+.swagger-ui .opblock-tag svg,
+.swagger-ui .expand-operation svg,
+.swagger-ui .opblock-control-arrow svg,
+.swagger-ui .models-control svg,
+.swagger-ui .model-box-control svg {
+    fill: var(--violet-light) !important;
+}
+
+.swagger-ui .opblock-tag button.expand-operation,
+.swagger-ui .opblock-control-arrow,
+.swagger-ui .opblock-summary-control {
+    background: transparent !important;
+    border: 0;
+}
+
+/* ---------- Operaciones ---------- */
+
+.swagger-ui .opblock {
+    margin: 0 0 12px;
+    background: rgba(7, 9, 26, 0.55) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px;
+    box-shadow: none;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.swagger-ui .opblock:first-of-type {
+    margin-top: 14px;
+}
+
+.swagger-ui .opblock:hover,
+.swagger-ui .opblock.is-open {
+    border-color: var(--border-strong) !important;
+}
+
+.swagger-ui .opblock .opblock-summary {
+    padding: 12px 14px;
+    border: 0;
+}
+
+.swagger-ui .opblock .opblock-summary-method {
+    min-width: 76px;
+    padding: 8px 0;
+    border-radius: 8px;
+    font: 700 13px var(--font);
+    letter-spacing: 0.06em;
+    text-shadow: none;
+}
+
+.swagger-ui .opblock.opblock-get .opblock-summary-method {
+    background: rgba(94, 230, 240, 0.12);
+    color: var(--teal);
+    box-shadow: inset 0 0 0 1px rgba(94, 230, 240, 0.35);
+}
+
+.swagger-ui .opblock.opblock-post .opblock-summary-method {
+    background: linear-gradient(100deg, #7c5cf6, #9d7dff);
+    color: #fff;
+    box-shadow: 0 6px 18px -6px rgba(139, 92, 246, 0.8);
+}
+
+.swagger-ui .opblock .opblock-summary-path,
+.swagger-ui .opblock .opblock-summary-path a {
+    color: var(--text) !important;
+    font-weight: 600;
+}
+
+.swagger-ui .opblock .opblock-summary-description {
+    color: var(--muted);
+}
+
+.swagger-ui .opblock .opblock-section-header {
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.swagger-ui .opblock-body,
+.swagger-ui .responses-wrapper {
+    background: transparent;
+}
+
+/* ---------- Textos ---------- */
+
+.swagger-ui h1,
+.swagger-ui h2,
+.swagger-ui h3,
+.swagger-ui h4,
+.swagger-ui h5,
+.swagger-ui label,
+.swagger-ui .parameter__name,
+.swagger-ui .response-col_status,
+.swagger-ui .tab li,
+.swagger-ui .tab li button.tablinks,
+.swagger-ui table thead tr th,
+.swagger-ui table thead tr td,
+.swagger-ui .opblock .opblock-section-header h4 {
+    color: var(--text) !important;
+}
+
+.swagger-ui p,
+.swagger-ui .markdown p,
+.swagger-ui .renderedMarkdown p,
+.swagger-ui .response-col_description,
+.swagger-ui .response-col_links,
+.swagger-ui .parameter__type,
+.swagger-ui .parameter__in,
+.swagger-ui .prop-format,
+.swagger-ui .opblock-description-wrapper p {
+    color: var(--text-soft);
+}
+
+.swagger-ui table thead tr th,
+.swagger-ui table thead tr td,
+.swagger-ui .responses-inner h4,
+.swagger-ui .responses-inner h5 {
+    border-bottom-color: var(--border);
+}
+
+.swagger-ui .parameter__name.required::after {
+    color: #fca5a5;
+}
+
+/* ---------- Entradas ---------- */
+
+.swagger-ui input,
+.swagger-ui textarea,
+.swagger-ui select {
+    background: rgba(7, 9, 26, 0.75) !important;
+    color: var(--text) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.swagger-ui input:focus,
+.swagger-ui textarea:focus,
+.swagger-ui select:focus {
+    border-color: rgba(139, 92, 246, 0.65) !important;
+    outline: none;
+}
+
+.swagger-ui textarea {
+    min-height: 140px;
+}
+
+/* ---------- Botones ---------- */
+
+.swagger-ui .btn {
+    padding: 9px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.swagger-ui .btn:hover {
+    border-color: rgba(167, 139, 250, 0.6);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.swagger-ui .btn.execute {
+    background: linear-gradient(100deg, #7c5cf6, #9d7dff);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 10px 28px -8px rgba(139, 92, 246, 0.8);
+}
+
+.swagger-ui .btn.cancel {
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.5);
+}
+
+.swagger-ui .btn-group {
+    gap: 10px;
+    padding: 20px;
+}
+
+.swagger-ui .btn-group .btn:first-child,
+.swagger-ui .btn-group .btn:last-child {
+    border-radius: 10px;
+}
+
+/* ---------- Código ---------- */
+
+.swagger-ui pre,
+.swagger-ui .highlight-code,
+.swagger-ui .microlight,
+.swagger-ui .highlight-code > .microlight {
+    background: #050714 !important;
+    color: #d8dcef !important;
+    border-radius: 10px;
+}
+
+.swagger-ui .highlight-code > .microlight {
+    border: 1px solid var(--border);
+}
+
+.swagger-ui .copy-to-clipboard {
+    background: rgba(139, 92, 246, 0.45);
+    border-radius: 6px;
+}
+
+.swagger-ui .response {
+    border-bottom: 1px solid var(--border);
+}
+
+.swagger-ui .responses-inner {
+    padding: 20px;
+}
+
+/* ---------- Modelos (Schemas) ---------- */
+
+.swagger-ui section.models {
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(7, 9, 26, 0.55);
+}
+
+.swagger-ui section.models.is-open {
+    padding: 0 0 12px;
+}
+
+.swagger-ui section.models h4 {
+    margin: 0;
+    padding: 18px 20px;
+    border-bottom: 1px solid transparent;
+}
+
+.swagger-ui section.models.is-open h4 {
+    border-bottom-color: var(--border);
+}
+
+.swagger-ui section.models h4,
+.swagger-ui section.models h4 span,
+.swagger-ui section.models h4 button {
+    color: var(--text) !important;
+    font: 600 18px var(--font) !important;
+}
+
+.swagger-ui section.models button,
+.swagger-ui .models-control,
+.swagger-ui .model-box-control,
+.swagger-ui .model-box-control:focus,
+.swagger-ui .model-box,
+.swagger-ui .model-container .model-box {
+    background: transparent !important;
+    border: 0;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.swagger-ui section.models .model-container {
+    margin: 8px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.swagger-ui section.models .model-container:hover {
+    background: rgba(139, 92, 246, 0.08) !important;
+    border-color: var(--border-strong);
+}
+
+.swagger-ui .model-title,
+.swagger-ui .model-title__text {
+    color: var(--text) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.swagger-ui .model,
+.swagger-ui .model .property,
+.swagger-ui .model .renderedMarkdown p,
+.swagger-ui .model-hint {
+    color: var(--text-soft) !important;
+}
+
+.swagger-ui .model .property.primitive,
+.swagger-ui .prop-type,
+.swagger-ui .model span.prop-type {
+    color: var(--teal) !important;
+}
+
+.swagger-ui .model-box-control .model-title + span,
+.swagger-ui .model .brace-open,
+.swagger-ui .model .brace-close {
+    color: var(--muted);
+}
+
+.swagger-ui .model-toggle::after {
+    filter: invert(78%) sepia(30%) saturate(900%) hue-rotate(210deg);
+}
+
+/* Botón "Expand all" */
+.swagger-ui .model-container .model-box-control + button,
+.swagger-ui section.models .model-container button:not(.model-box-control) {
+    color: var(--muted) !important;
+    font: 500 12px var(--font);
+}
+
+.swagger-ui .loading-container .loading::after {
+    color: var(--violet-light);
+}
+
+/* Esquemas JSON (Swagger UI 5, OpenAPI 3.1) */
+.swagger-ui .json-schema-2020-12__title,
+.swagger-ui .json-schema-2020-12-accordion .json-schema-2020-12__title {
+    color: var(--text) !important;
+    font-family: var(--font) !important;
+}
+
+.swagger-ui .json-schema-2020-12-property .json-schema-2020-12__title,
+.swagger-ui .json-schema-2020-12-keyword__name {
+    color: var(--text-soft) !important;
+}
+
+.swagger-ui .json-schema-2020-12-keyword__value,
+.swagger-ui .json-schema-2020-12__description,
+.swagger-ui .json-schema-2020-12-keyword--description p {
+    color: var(--muted) !important;
+}
+
+.swagger-ui .json-schema-2020-12__attribute--primary {
+    color: var(--teal) !important;
+}
+
+.swagger-ui .json-schema-2020-12__attribute--muted {
+    color: var(--muted) !important;
+}
+
+.swagger-ui .json-schema-2020-12-accordion,
+.swagger-ui .json-schema-2020-12-expand-deep-button {
+    background: transparent !important;
+    border: 0;
+}
+
+.swagger-ui .json-schema-2020-12-expand-deep-button {
+    color: var(--violet-light) !important;
+    font: 500 12px var(--font) !important;
+    opacity: 0.8;
+}
+
+.swagger-ui .json-schema-2020-12-expand-deep-button:hover {
+    opacity: 1;
+}
+
+.swagger-ui .json-schema-2020-12-accordion__icon svg,
+.swagger-ui .json-schema-2020-12-accordion__icon svg * {
+    fill: var(--violet-light) !important;
+}
+
+.swagger-ui .json-schema-2020-12__constraint {
+    border-radius: 6px;
+    background: rgba(139, 92, 246, 0.22) !important;
+    color: var(--violet-light) !important;
+}
+
+.swagger-ui .json-schema-2020-12__constraint--string {
+    background: rgba(94, 230, 240, 0.14) !important;
+    color: var(--teal) !important;
+}

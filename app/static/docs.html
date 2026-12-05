@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Study | API Documentation</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/docs.css">
+</head>
+<body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="glow glow--violet" aria-hidden="true"></div>
+    <div class="glow glow--teal" aria-hidden="true"></div>
+
+    <div class="container">
+        <!-- ============ NAVEGACIÓN ============ -->
+        <header class="nav">
+            <a href="/" class="brand">
+                <span class="brand__logo"><svg viewBox="0 0 24 24"><use href="#sparkle"/></svg></span>
+                <span class="brand__name">GALAXY <span>STUDY</span></span>
+            </a>
+
+            <nav class="nav__links" aria-label="Principal">
+                <a href="/#inicio" class="nav__link">Inicio</a>
+                <a href="/#generador" class="nav__link">Generador IA</a>
+                <a href="/#acerca" class="nav__link">Acerca de</a>
+                <a href="/docs" class="nav__link is-active" aria-current="page">API</a>
+            </nav>
+
+            <a href="/#generador" class="btn btn--outline">
+                Comenzar <span class="arrow">↗</span>
+            </a>
+        </header>
+
+        <main>
+            <!-- ============ HERO ============ -->
+            <section class="hero hero--docs">
+                <div class="hero__copy">
+                    <p class="eyebrow"><span class="dot"></span>Documentación de la API</p>
+
+                    <h1 class="hero__title">
+                        Explora la API.<br>
+                        <span class="gradient-text">Construye sin</span><br>
+                        límites.
+                    </h1>
+
+                    <p class="hero__text">
+                        Integra Galaxy Study en tus propias aplicaciones. Envía apuntes y recibe
+                        resúmenes, preguntas, rutinas y flashcards en JSON estructurado.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a href="#endpoints" class="btn btn--primary">
+                            Probar endpoints <span class="arrow">↗</span>
+                        </a>
+                        <a href="/openapi.json" class="btn btn--ghost" target="_blank" rel="noopener">OpenAPI JSON</a>
+                    </div>
+
+                    <ol class="steps">
+                        <li><strong>03</strong><span>Endpoints</span></li>
+                        <li><strong>1.0</strong><span>Versión</span></li>
+                        <li><strong>3.1</strong><span>OpenAPI</span></li>
+                    </ol>
+                </div>
+
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="orbit orbit--outer"></div>
+                    <div class="orbit orbit--inner"></div>
+                    <div class="planet">
+                        <svg class="planet__star" viewBox="0 0 24 24"><use href="#sparkle"/></svg>
+                    </div>
+
+                    <div class="float-card float-card--summary">
+                        <span class="float-card__icon"><svg viewBox="0 0 24 24"><use href="#code"/></svg></span>
+                        <div>
+                            <strong>POST /generate</strong>
+                            <small>Material de estudio con IA</small>
+                        </div>
+                    </div>
+
+                    <div class="float-card float-card--ai">
+                        <span class="float-card__mini"><svg viewBox="0 0 24 24"><use href="#sparkle"/></svg></span>
+                        <small>Powered by Gemini</small>
+                    </div>
+
+                    <div class="float-card float-card--cards">
+                        <span class="float-card__icon float-card__icon--teal"><svg viewBox="0 0 24 24"><use href="#cards"/></svg></span>
+                        <div>
+                            <strong>Respuestas JSON</strong>
+                            <small>Validadas con Pydantic</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ SWAGGER ============ -->
+            <section id="endpoints" class="section section--docs">
+                <div class="section__head">
+                    <p class="eyebrow"><span class="dot"></span>Endpoints</p>
+                    <h2 class="section__title">Prueba la API <span class="gradient-text">en vivo.</span></h2>
+                    <p class="section__text">Despliega un endpoint, pulsa <strong>Try it out</strong> y ejecuta la solicitud directamente desde aquí.</p>
+                </div>
+
+                <div id="swagger-ui" class="panel swagger-panel"></div>
+            </section>
+        </main>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="footer">
+            <span class="footer__brand">✦ GALAXY STUDY</span>
+            <span>THE UNIVERSE IS YOURS.</span>
+            <span>© <span id="year">2026</span> Galaxy Study. Todos los derechos reservados.</span>
+        </footer>
+    </div>
+
+    <!-- Iconos -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.7 5.1 4.9 9.3 10 10-5.1.7-9.3 4.9-10 10-.7-5.1-4.9-9.3-10-10 5.1-.7 9.3-4.9 10-10z"/></symbol>
+        <symbol id="cards" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12h7M8.5 15h7"/></g></symbol>
+        <symbol id="code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.2 6l-2.4 12"/></symbol>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script src="/static/app.js"></script>
+    <script>
+        window.ui = SwaggerUIBundle({
+            url: "/openapi.json",
+            dom_id: "#swagger-ui",
+            layout: "BaseLayout",
+            deepLinking: true,
+            displayRequestDuration: true,
+            filter: true,
+            docExpansion: "list",
+            defaultModelsExpandDepth: 0,
+            syntaxHighlight: { theme: "obsidian" }
+        });
+    </script>
+</body>
+</html>
