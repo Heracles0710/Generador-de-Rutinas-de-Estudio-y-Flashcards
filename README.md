@@ -42,7 +42,8 @@ Proyecto-Generador-de-Rutinas-de-Estudio-y-Flashcards/
 │   ├── __init__.py
 │   ├── main.py
 │   ├── schemas.py
-│   └── ai_service.py
+│   ├── ai_service.py
+│   └── static/             # Interfaz web (HTML, CSS, JS) y tema de Swagger
 │
 ├── .env                    # Variables privadas (no subir a Git)
 ├── .env.example            # Plantilla de configuración
@@ -59,6 +60,7 @@ Proyecto-Generador-de-Rutinas-de-Estudio-y-Flashcards/
 |---|---|
 | `main.py` | Configuración de FastAPI y definición de endpoints. |
 | `schemas.py` | Modelos Pydantic para validar solicitudes y respuestas. |
+| `static/` | Interfaz web y tema visual de la documentación Swagger. |
 | `ai_service.py` | Comunicación con Gemini, generación de contenido y manejo de errores. |
 | `requirements.txt` | Registro de las dependencias del proyecto. |
 | `Dockerfile` | Instrucciones para construir la imagen Docker. |
@@ -117,7 +119,8 @@ La API estará disponible en:
 
 | Recurso | Dirección |
 |---|---|
-| Aplicación | http://127.0.0.1:8000 |
+| Interfaz web | http://127.0.0.1:8000 |
+| Información de la API | http://127.0.0.1:8000/api |
 | Documentación Swagger | http://127.0.0.1:8000/docs |
 | Esquema OpenAPI | http://127.0.0.1:8000/openapi.json |
 | Estado del servicio | http://127.0.0.1:8000/health |
@@ -126,7 +129,8 @@ La API estará disponible en:
 
 | Método | Ruta | Descripción |
 |---|---|---|
-| GET | `/` | Información general de Galaxy Study. |
+| GET | `/` | Interfaz web de Galaxy Study. |
+| GET | `/api` | Información general de la API. |
 | GET | `/health` | Comprobación del estado del servicio. |
 | POST | `/generate` | Generación de material de estudio mediante IA. |
 
