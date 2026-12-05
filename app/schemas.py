@@ -1,7 +1,34 @@
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import (
+    BaseModel,
+    Field,
+    StringConstraints,
+    model_validator
+)
+
+
+# ==========================================
+# VALIDACIONES REUTILIZABLES
+# ==========================================
+
+NonEmptyText = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        min_length=1
+    )
+]
+
+StudyContent = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        min_length=50,
+        max_length=30000
+    )
+]
 
 
 # ==========================================
@@ -9,14 +36,12 @@ from pydantic import BaseModel, Field
 # ==========================================
 
 class StudyRequest(BaseModel):
-    content: str = Field(
+    content: StudyContent = Field(
         ...,
-        min_length=50,
-        max_length=30000,
         description="Texto de los apuntes o material que se desea estudiar."
     )
 
-    subject: str | None = Field(
+    subject: NonEmptyText | None = Field(
         default=None,
         description="Asignatura o tema de estudio."
     )
@@ -43,12 +68,12 @@ class StudyRequest(BaseModel):
 # ==========================================
 
 class QuestionAnswer(BaseModel):
-    question: str = Field(
+    question: NonEmptyText = Field(
         ...,
         description="Pregunta de repaso."
     )
 
-    answer: str = Field(
+    answer: NonEmptyText = Field(
         ...,
         description="Respuesta correcta y explicativa."
     )
@@ -59,12 +84,12 @@ class QuestionAnswer(BaseModel):
 # ==========================================
 
 class Flashcard(BaseModel):
-    front: str = Field(
+    front: NonEmptyText = Field(
         ...,
         description="Pregunta o concepto mostrado en el frente."
     )
 
-    back: str = Field(
+    back: NonEmptyText = Field(
         ...,
         description="Respuesta o explicación mostrada al reverso."
     )
@@ -82,7 +107,7 @@ class Flashcard(BaseModel):
 # ==========================================
 
 class StudyBlock(BaseModel):
-    title: str = Field(
+    title: NonEmptyText = Field(
         ...,
         description="Nombre de la actividad."
     )
@@ -93,14 +118,14 @@ class StudyBlock(BaseModel):
         description="Duración de la actividad en minutos."
     )
 
-    activity: str = Field(
+    activity: NonEmptyText = Field(
         ...,
         description="Descripción de lo que debe realizar el estudiante."
     )
 
 
 class StudyRoutine(BaseModel):
-    title: str = Field(
+    title: NonEmptyText = Field(
         ...,
         description="Título de la rutina de estudio."
     )
@@ -118,13 +143,27 @@ class StudyRoutine(BaseModel):
         description="Actividades organizadas en bloques de estudio."
     )
 
+    @model_validator(mode="after")
+    def validate_total_duration(self):
+        calculated_duration = sum(
+            block.duration_minutes for block in self.blocks
+        )
+
+        if calculated_duration != self.total_minutes:
+            raise ValueError(
+                "La duración total debe coincidir con la suma "
+                "de las duraciones de los bloques."
+            )
+
+        return self
+
 
 # ==========================================
 # RESPUESTA COMPLETA DE LA API
 # ==========================================
 
 class StudyResponse(BaseModel):
-    summary: str = Field(
+    summary: NonEmptyText = Field(
         ...,
         description="Resumen ejecutivo del material proporcionado."
     )

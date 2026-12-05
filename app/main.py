@@ -2,6 +2,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.schemas import StudyRequest, StudyResponse
 from app.ai_service import (
@@ -20,6 +21,14 @@ app = FastAPI(
     docs_url=None
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 @app.get("/", tags=["Sistema"])
 async def root():
@@ -32,9 +41,18 @@ async def root():
 
 @app.get("/health", tags=["Sistema"])
 async def health_check():
+    from app.ai_service import GEMINI_API_KEY
+
     return {
         "status": "healthy",
-        "service": "study-generator-api"
+        "service": "study-generator-api",
+        "dependencies": {
+            "gemini": (
+                "configured"
+                if GEMINI_API_KEY
+                else "not_configured"
+            )
+        }
     }
 
 
